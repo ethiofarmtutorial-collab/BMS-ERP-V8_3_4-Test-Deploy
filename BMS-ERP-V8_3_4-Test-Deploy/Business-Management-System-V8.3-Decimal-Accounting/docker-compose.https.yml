@@ -1,0 +1,20 @@
+# VPS with automatic HTTPS (Caddy). Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+# Requires DOMAIN=example.com in .env (DNS A record pointing to the server).
+services:
+  web:
+    ports: !reset []
+    environment:
+      HTTPS: "1"
+      TRUST_PROXY: "1"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:?Set DOMAIN in .env} --to web:8000
+    volumes: [caddy_data:/data]
+    depends_on: [web]
+volumes:
+  caddy_data:

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<section class="auth card auth-modern">
+  <div class="auth-mark">✦</div>
+  <p class="eyebrow">BUSINESS MANAGEMENT SYSTEM</p>
+  <h1>{% if mode=='login' %}ወደ መለያዎ ይግቡ / Welcome back{% else %}አዲስ መለያ ይፍጠሩ / Create account{% endif %}</h1>
+  <p class="muted">{% if mode=='login' %}የድርጅትዎን ስራ በአንድ ቦታ ያስተዳድሩ / Manage your business in one place.{% else %}Start managing your business today.{% endif %}</p>
+  <form method="post" class="form auth-form"><input type="hidden" name="csrf" value="{{session.csrf}}">
+  {% if mode=='register' %}
+    <label>ሙሉ ስም / Full name<input name="name" autocomplete="name" required></label>
+    <label>የንግድ ስም / Business name<input name="business" required></label>
+    <label>ስልክ ቁጥር / Mobile number<input name="phone" type="tel" placeholder="+2519XXXXXXXX" required></label>
+  {% endif %}
+  <label>Email<input type="email" name="email" autocomplete="username" required></label>
+  <label>Password / የይለፍ ቃል
+    <span class="password-wrap"><input id="loginPassword" type="password" name="password" autocomplete="current-password" required><button class="show-password" type="button" onclick="togglePassword('loginPassword',this)" aria-label="Show password">Show / አሳይ</button></span>
+  </label>
+  {% if mode=='login' %}<div class="auth-links"><a href="{{url_for('forgot_password')}}">Forgot password? / የይለፍ ቃል ረሳሁ</a></div>{% endif %}
+  <button class="primary-btn">{% if mode=='login' %}ግባ / Sign in{% else %}መለያ ፍጠር / Create account{% endif %}</button>
+  </form>
+  {% if mode=='login' and allow_registration %}<p class="auth-bottom">አዲስ ነዎት? / New here? <a href="{{url_for('register')}}">Create account</a></p>{% endif %}
+</section>
+<script>function togglePassword(id,button){const input=document.getElementById(id);const show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'Hide / ደብቅ':'Show / አሳይ';}</script>
+{% endblock %}

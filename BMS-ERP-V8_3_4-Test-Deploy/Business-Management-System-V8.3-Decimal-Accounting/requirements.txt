@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+waitress>=3.0,<4.0
+gunicorn>=22.0,<24.0; platform_system != "Windows"
+psycopg2-binary>=2.9.9,<3.0
+# No extra SDK required for SMS; Twilio Verify uses Python standard library.
